@@ -1,18 +1,28 @@
+// ClickTheDot.jsx
+// -----------------------------
+// New interactive mini-game component.
+// Users click a moving dot to earn points.
+// The dot’s position randomizes after each click.
+// -----------------------------
+
 import { useState, useEffect } from "react";
 
 export default function ClickTheDot() {
-  const [pos, setPos] = useState({ x: 50, y: 50 });
-  const [score, setScore] = useState(0);
+  const [pos, setPos] = useState({ x: 50, y: 50 }); // Dot position (%)
+  const [score, setScore] = useState(0); // User’s current score
 
+  // Moves the dot to a random position
   const moveDot = () => {
     setPos({ x: Math.random() * 90, y: Math.random() * 90 });
   };
 
+  // Handles click: increase score and move the dot
   const handleClick = () => {
     setScore(score + 1);
     moveDot();
   };
 
+  // Initialize with a random position
   useEffect(() => {
     moveDot();
   }, []);
